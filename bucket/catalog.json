@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "episodes": [
+    {
+      "id": "jpmak-2019-03-16",
+      "title": "Introduction",
+      "file": "Audio/16-03-2019 Introduction JPMAK.mp3",
+      "programme": "JPMAK",
+      "date": "2019-03-16",
+      "sizeBytes": 28045999,
+      "durationSeconds": 1168
+    },
+    {
+      "id": "jpmak-2019-03-23",
+      "title": "Gender Equality",
+      "file": "Audio/23-03-2019 Gender Equality JPMAK.mp3",
+      "programme": "JPMAK",
+      "date": "2019-03-23",
+      "sizeBytes": 31860238,
+      "durationSeconds": 1327
+    },
+    {
+      "id": "jpmak-2019-03-30",
+      "title": "Matdaan Voting",
+      "file": "Audio/30-03-2019 Matdaan Voting JPMAK.mp3",
+      "programme": "JPMAK",
+      "date": "2019-03-30",
+      "sizeBytes": 30436032,
+      "durationSeconds": 1268
+    }
+  ]
+}

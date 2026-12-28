@@ -1,0 +1,12 @@
+{
+  "name": "radio-madhuban-upload",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "rules": [{ "type": "Text", "globs": ["**/*.html", "**/*.css", "**/*.client.js"], "fallthrough": true }],
+  "r2_buckets": [
+    // Change bucket_name if your bucket has a different name.
+    { "binding": "BUCKET", "bucket_name": "radio-madhuban-demo" }
+  ]
+}

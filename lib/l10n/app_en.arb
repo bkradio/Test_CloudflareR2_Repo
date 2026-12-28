@@ -1,0 +1,422 @@
+{
+  "@@locale": "en",
+  "appTitle": "Madhuban R2 Demo",
+  "@appTitle": {
+    "description": "App name in the phone's app switcher."
+  },
+  "programsTitle": "Programs",
+  "@programsTitle": {
+    "description": "Title of the list of programs."
+  },
+  "programsEmpty": "No recordings yet.",
+  "@programsEmpty": {
+    "description": "The catalogue was read, but lists no audio."
+  },
+  "programsOffline": "You're offline. Connect to the internet to see the recordings.",
+  "@programsOffline": {
+    "description": "No network, and no list saved on the phone."
+  },
+  "programsFailed": "The list of recordings can't be loaded right now.",
+  "@programsFailed": {
+    "description": "The bucket answered with no usable list, and none is saved on the phone."
+  },
+  "programsNoteSample": "Sample list. No Cloudflare R2 address is set yet.",
+  "@programsNoteSample": {
+    "description": "Line above the built-in sample list."
+  },
+  "programsNoteOffline": "Offline: showing the saved list",
+  "@programsNoteOffline": {
+    "description": "Line above the list when the refresh found no network."
+  },
+  "programsNoteFailed": "Couldn't refresh: showing the saved list",
+  "@programsNoteFailed": {
+    "description": "Line above the list when the bucket gave no usable list."
+  },
+  "tryAgain": "Try again",
+  "@tryAgain": {
+    "description": "Button under an empty or error message."
+  },
+  "fileSizeMegabytes": "{size} MB",
+  "@fileSizeMegabytes": {
+    "description": "A recording's file size.",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "example": "28.8"
+      }
+    }
+  },
+  "play": "Play",
+  "@play": {
+    "description": "Play button (screen readers)."
+  },
+  "pause": "Pause",
+  "@pause": {
+    "description": "Pause button (screen readers)."
+  },
+  "back15": "Back 15 seconds",
+  "@back15": {
+    "description": "Skip back button (screen readers)."
+  },
+  "forward30": "Forward 30 seconds",
+  "@forward30": {
+    "description": "Skip forward button (screen readers)."
+  },
+  "position": "Position",
+  "@position": {
+    "description": "Seek bar (screen readers)."
+  },
+  "playFailed": "Can't play this recording. Check your connection, then tap Play.",
+  "@playFailed": {
+    "description": "In the player when a recording fails to load or stops with an error."
+  },
+  "broadcastDate": "Broadcast {date}",
+  "@broadcastDate": {
+    "description": "When a recording went on air, with no time known.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "d MMM y",
+        "isCustomDateFormat": "true",
+        "example": "16 Mar 2019"
+      }
+    }
+  },
+  "broadcastDateTime": "Broadcast {date}, {time}",
+  "@broadcastDateTime": {
+    "description": "When a recording went on air, India time.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "d MMM y",
+        "isCustomDateFormat": "true",
+        "example": "16 Mar 2019"
+      },
+      "time": {
+        "type": "DateTime",
+        "format": "h:mm a",
+        "isCustomDateFormat": "true",
+        "example": "9:00 AM"
+      }
+    }
+  },
+  "download": "Download",
+  "@download": {
+    "description": "Download button (screen readers)."
+  },
+  "downloadCancel": "Cancel download",
+  "@downloadCancel": {
+    "description": "Button while a recording downloads (screen readers)."
+  },
+  "downloadDelete": "Delete download",
+  "@downloadDelete": {
+    "description": "Button on a downloaded recording (screen readers)."
+  },
+  "downloadAgain": "Try the download again",
+  "@downloadAgain": {
+    "description": "Button after a failed download (screen readers)."
+  },
+  "downloaded": "Downloaded",
+  "@downloaded": {
+    "description": "Under a recording that is on the phone."
+  },
+  "downloadFailed": "Couldn't download. Check your connection and free space.",
+  "@downloadFailed": {
+    "description": "Under a recording whose download failed."
+  },
+  "downloadWaitingForWifi": "Waiting for Wi-Fi",
+  "@downloadWaitingForWifi": {
+    "description": "Under a recording whose download starts once there is Wi-Fi."
+  },
+  "downloadUseMobileData": "Use mobile data",
+  "@downloadUseMobileData": {
+    "description": "Button that lets one download run without Wi-Fi."
+  },
+  "downloadDeleteTitle": "Delete download?",
+  "@downloadDeleteTitle": {
+    "description": "Title of the question before deleting."
+  },
+  "downloadDeleteBody": "“{title}” will be removed from this phone. You can still play it online.",
+  "@downloadDeleteBody": {
+    "description": "The question before deleting.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Yuva Manch"
+      }
+    }
+  },
+  "downloadDeleteBodyUnlisted": "“{title}” will be removed from this phone. The station no longer lists it, so you can't get it back.",
+  "@downloadDeleteBodyUnlisted": {
+    "description": "The question before deleting a recording the station has taken out of its list.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Yuva Manch"
+      }
+    }
+  },
+  "followProgram": "Follow",
+  "@followProgram": {
+    "description": "Button on a program or album. Not the station's social media."
+  },
+  "followingTitle": "Following",
+  "@followingTitle": {
+    "description": "Title of the list of followed programs and albums, the button that opens it, and the button that stops following one."
+  },
+  "followingLatest": "Latest recordings",
+  "@followingLatest": {
+    "description": "Heading above the recordings of everything followed."
+  },
+  "kindAll": "All",
+  "@kindAll": {
+    "description": "Choice beside Audio and Video: shows both."
+  },
+  "libraryTitle": "My library",
+  "@libraryTitle": {
+    "description": "Title of the listener's own recordings, and the button that opens it."
+  },
+  "libraryEmpty": "Nothing here yet. Follow a program, like a recording, or start listening to one.",
+  "@libraryEmpty": {
+    "description": "On My library when it is empty."
+  },
+  "libraryContinue": "Continue listening",
+  "@libraryContinue": {
+    "description": "Heading above recordings started and not finished."
+  },
+  "libraryLiked": "Liked",
+  "@libraryLiked": {
+    "description": "Heading above liked recordings."
+  },
+  "like": "Like",
+  "@like": {
+    "description": "Button on a recording (screen readers)."
+  },
+  "unlike": "Remove like",
+  "@unlike": {
+    "description": "Button on a liked recording (screen readers)."
+  },
+  "share": "Share",
+  "@share": {
+    "description": "Button that shares a recording (screen readers)."
+  },
+  "speed": "Playback speed",
+  "@speed": {
+    "description": "Button that offers speeds (screen readers)."
+  },
+  "searchTitle": "Search",
+  "@searchTitle": {
+    "description": "Title of the search, and the button that opens it."
+  },
+  "searchHint": "Title, topic, guest or date",
+  "@searchHint": {
+    "description": "In the empty search field."
+  },
+  "searchClear": "Clear search",
+  "@searchClear": {
+    "description": "Button that empties the search field."
+  },
+  "searchForget": "Clear recent searches",
+  "@searchForget": {
+    "description": "Button after the recent searches."
+  },
+  "searchNothing": "Nothing found. Try one word, or part of the name. English and Hindi letters both work.",
+  "@searchNothing": {
+    "description": "When a search finds nothing."
+  },
+  "searchClose": "No exact match. Showing close spellings.",
+  "@searchClose": {
+    "description": "Above results that match only roughly."
+  },
+  "searchFoundPerson": "Found in the guest or RJ",
+  "@searchFoundPerson": {
+    "description": "Why a search result is shown."
+  },
+  "searchFoundTopic": "Found in the topic",
+  "@searchFoundTopic": {
+    "description": "Why a search result is shown."
+  },
+  "searchFoundDescription": "Found in the description",
+  "@searchFoundDescription": {
+    "description": "Why a search result is shown."
+  },
+  "searchFoundDay": "Found in the days on air",
+  "@searchFoundDay": {
+    "description": "Why a search result is shown."
+  },
+  "searchScope": "{name} ({count})",
+  "@searchScope": {
+    "description": "A place to search, and how much was found there.",
+    "placeholders": {"name": {"type": "String", "example": "Programs"}, "count": {"type": "int"}}
+  },
+  "speedTimes": "{speed}×",
+  "@speedTimes": {
+    "description": "A playback speed, such as 1.5×.",
+    "placeholders": {"speed": {"type": "double", "format": "decimalPattern"}}
+  },
+  "downloadsTitle": "Downloads",
+  "@downloadsTitle": {
+    "description": "Title of the list of downloads, and the button that opens it (screen readers)."
+  },
+  "downloadsEmpty": "No downloads yet. Tap the download button beside a recording to keep it on this phone.",
+  "@downloadsEmpty": {
+    "description": "On the Downloads screen when there are none."
+  },
+  "downloadsStorage": "{count, plural, =1{1 recording} other{{count} recordings}} · {size} MB of {limit} used",
+  "@downloadsStorage": {
+    "description": "Above the list of downloads: how many are finished and the space they take.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String",
+        "example": "28.8"
+      },
+      "limit": {
+        "type": "String",
+        "example": "1 GB"
+      }
+    }
+  },
+  "downloadsLimit": "Storage limit",
+  "@downloadsLimit": {
+    "description": "Before the choice of how much space downloads may take."
+  },
+  "sizeMegabytes": "{size} MB",
+  "@sizeMegabytes": {
+    "description": "A storage limit in megabytes.",
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "sizeGigabytes": "{size} GB",
+  "@sizeGigabytes": {
+    "description": "A storage limit in gigabytes.",
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsFullTitle": "Not enough room",
+  "@downloadsFullTitle": {
+    "description": "Title when the storage limit stops a download."
+  },
+  "downloadsFullBody": "“{title}” doesn't fit in your {limit} limit for downloads. Delete a recording you have finished, or choose a higher limit on the Downloads screen.",
+  "@downloadsFullBody": {
+    "description": "Text when the storage limit stops a download.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Yuva Manch"
+      },
+      "limit": {
+        "type": "String",
+        "example": "1 GB"
+      }
+    }
+  },
+  "downloadsOpen": "Open Downloads",
+  "@downloadsOpen": {
+    "description": "Button that opens the Downloads screen."
+  },
+  "ok": "OK",
+  "@ok": {
+    "description": "Button that closes a message."
+  },
+  "finishedDeleteOffer": "You finished this recording. Delete it from this phone to free up space?",
+  "@finishedDeleteOffer": {
+    "description": "In the player when a downloaded recording has played to the end."
+  },
+  "downloadsWifiOnly": "Download on Wi-Fi only",
+  "@downloadsWifiOnly": {
+    "description": "Switch on the Downloads screen."
+  },
+  "downloadsWifiOnlyHint": "Turn off to let new and waiting downloads use mobile data",
+  "@downloadsWifiOnlyHint": {
+    "description": "Under the Wi-Fi switch."
+  },
+  "downloadUnknown": "Saved recording",
+  "@downloadUnknown": {
+    "description": "Name for a download whose details are not known."
+  },
+  "keep": "Keep",
+  "@keep": {
+    "description": "Button that closes the delete question."
+  },
+  "delete": "Delete",
+  "@delete": {
+    "description": "Button that deletes the download."
+  },
+  "programOther": "Other recordings",
+  "@programOther": {
+    "description": "Name for recordings that belong to no program."
+  },
+  "recordingCount": "{count, plural, =0{No recordings yet} =1{1 recording} other{{count} recordings}}",
+  "@recordingCount": {
+    "description": "How many recordings a program has.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "programTime": "On air at {time}",
+  "@programTime": {
+    "description": "A program's usual time, India time.",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "h:mm a",
+        "isCustomDateFormat": "true",
+        "example": "9:00 AM"
+      }
+    }
+  },
+  "audio": "Audio",
+  "@audio": {
+    "description": "Marks an audio recording."
+  },
+  "video": "Video",
+  "@video": {
+    "description": "Marks a video recording."
+  },
+  "videoControls": "Show or hide controls",
+  "@videoControls": {
+    "description": "The full-screen video (screen readers)."
+  },
+  "episodeNumber": "Episode {number}",
+  "@episodeNumber": {
+    "description": "A recording's place in its program.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "episodeGuest": "Guest: {name}",
+  "@episodeGuest": {
+    "description": "Who joined the RJ in a recording.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Guest name"
+      }
+    }
+  },
+  "programsUngrouped": "More programs",
+  "@programsUngrouped": {
+    "description": "Heading for programs that belong to no group, below the groups."
+  },
+  "albumsTitle": "Albums",
+  "@albumsTitle": {
+    "description": "Title of the list of albums."
+  },
+  "recordingsTitle": "Recordings",
+  "@recordingsTitle": {
+    "description": "Title above the Programs and Albums tabs."
+  }
+}

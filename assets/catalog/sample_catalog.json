@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "programs": [
+    {
+      "id": "sample-a",
+      "name": "Sample program A",
+      "rj": "RJ Sample",
+      "broadcastTime": "09:00"
+    },
+    {
+      "id": "sample-b",
+      "name": "नमूना कार्यक्रम",
+      "rj": "RJ Two"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "sample-001",
+      "title": "Sample recording 1",
+      "kind": "audio",
+      "file": "audio/sample/2026-12-01-recording-1.mp3",
+      "sizeBytes": 28800000,
+      "durationSeconds": 1800,
+      "programId": "sample-a",
+      "broadcastAt": "2026-12-01T09:00"
+    },
+    {
+      "id": "sample-002",
+      "title": "नमूना रिकॉर्डिंग 2",
+      "kind": "audio",
+      "file": "audio/sample/2026-12-02-recording-2.mp3",
+      "sizeBytes": 58560000,
+      "durationSeconds": 3660,
+      "programId": "sample-a",
+      "broadcastAt": "2026-12-02T09:00"
+    },
+    {
+      "id": "sample-004",
+      "title": "Sample video",
+      "kind": "video",
+      "file": "programs/sample-b/video/2026-12-04-video.mp4",
+      "programId": "sample-b",
+      "durationSeconds": 600
+    },
+    {
+      "id": "sample-003",
+      "title": "Sample recording 3, with only a name",
+      "file": "audio/sample/2026-12-03-recording-3.mp3"
+    }
+  ]
+}

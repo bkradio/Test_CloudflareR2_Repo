@@ -1,0 +1,53 @@
+# The Dart package has the same name as the main Radio Madhuban app, so files
+# copy across without changing imports. The app ID is different
+# (com.radiomadhuban.r2demo), so both apps install side by side.
+name: radiomadhuban
+description: "Prototype: Radio Madhuban programmes from Cloudflare R2"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.3
+
+# Versions match the main app's pubspec.yaml. `http`,
+# `background_downloader` and `video_player` are the only additions.
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  audio_service: ^0.18.19
+  audio_session: ^0.2.4
+  background_downloader: ^9.6.4
+  clock: ^1.1.3
+  flutter_localizations:
+    sdk: flutter
+  go_router: ^18.2.0
+  http: ^1.7.0
+  intl: ^0.20.3
+  just_audio: ^0.10.6
+  path_provider: ^2.1.6
+  provider: ^6.1.6
+  share_plus: ^13.3.1
+  shared_preferences: ^2.5.6
+  video_player: ^2.14.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  generate: true # gen-l10n: lib/l10n/*.arb -> lib/l10n/generated (l10n.yaml)
+  uses-material-design: true
+
+  assets:
+    # Shown until a bucket address is set (lib/config/media_config.dart).
+    - assets/catalog/sample_catalog.json
+
+  # The main app's UI font. Licence: assets/fonts/OFL.txt
+  fonts:
+    - family: MerriweatherSans
+      fonts:
+        - asset: assets/fonts/MerriweatherSans-Regular.otf
+        - asset: assets/fonts/MerriweatherSans-Bold.otf
+          weight: 700

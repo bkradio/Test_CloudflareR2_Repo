@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- audio_service looks up the notification icons by name at run time, which
+     the release build's resource shrinker can't see. Without this file they
+     are stripped and the lock screen shows no buttons on older Android.
+     test/platform/android_test.dart checks the list. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/audio_service_play_arrow,@drawable/audio_service_pause,@drawable/audio_service_fast_rewind,@drawable/audio_service_fast_forward" />

@@ -1,0 +1,10 @@
+// For trying the page on this computer only. It uses a pretend bucket and a
+// pretend sign-in. Never deploy with this file.
+{
+  "name": "radio-madhuban-upload-dev",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "rules": [{ "type": "Text", "globs": ["**/*.html", "**/*.css", "**/*.client.js"], "fallthrough": true }],
+  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "local-only" }],
+  "access": { "dev": { "aud": "local", "identity": { "email": "tester@example.com" } } }
+}

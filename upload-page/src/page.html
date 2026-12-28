@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio Madhuban recordings</title>
+<link rel="stylesheet" href="/page.css">
+<script type="module" src="/page.js"></script>
+</head>
+<body>
+<header>
+  <h1>Radio Madhuban recordings</h1>
+  <nav>
+    <button type="button" data-tab="upload" aria-current="page">Upload</button>
+    <button type="button" data-tab="recordings">Recordings</button>
+    <button type="button" data-tab="programs">Programs</button>
+    <button type="button" data-tab="albums">Albums</button>
+    <button type="button" data-tab="organize">Organize</button>
+  </nav>
+</header>
+<main>
+  <p id="load-message" class="message">Loading…</p>
+
+  <section id="tab-upload" hidden>
+    <label class="drop" id="drop">
+      <input type="file" id="files" multiple accept=".mp3,.m4a,.aac,.wav,.mp4,.m4v,.mov">
+      <strong>Choose recordings</strong>
+      <span>MP3 or MP4, one or many together. You can also drop them here.</span>
+    </label>
+    <p id="upload-message" class="message" role="status" hidden></p>
+    <table id="rows" hidden>
+      <thead><tr><th>File</th><th>Program</th><th>No.</th><th>Title</th><th>Broadcast date</th><th>Guest</th><th>Description</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="actions" id="upload-actions" hidden>
+      <button type="button" class="primary" id="upload-all">Upload all</button>
+      <button type="button" id="stop" hidden>Stop</button>
+      <button type="button" id="clear">Clear the table</button>
+    </div>
+    <p class="hint" id="keep-open" hidden>Keep this page open until the uploads finish.</p>
+  </section>
+
+  <section id="tab-recordings" hidden>
+    <div class="field narrow"><label>Show<select id="filter"></select></label></div>
+    <p id="recordings-message" class="message" role="status" hidden></p>
+    <div id="recordings"></div>
+  </section>
+
+  <section id="tab-programs" hidden>
+    <p class="hint">Every recording gets its program’s RJ and broadcast time. The app shows the programs in this order.</p>
+    <p id="programs-message" class="message" role="status" hidden></p>
+    <div id="programs"></div>
+    <div class="actions"><button type="button" class="primary" id="add-program">Add a program</button></div>
+  </section>
+
+  <section id="tab-albums" hidden>
+    <p class="hint">An album is a folder that is already in your R2 bucket. Scanning adds it to the app. No file is moved, renamed or copied.</p>
+    <p id="albums-message" class="message" role="status" hidden></p>
+    <div class="actions">
+      <button type="button" class="primary" id="scan">Scan bucket</button>
+      <button type="button" id="read-lengths" hidden></button>
+      <button type="button" id="stop-lengths" hidden>Stop</button>
+    </div>
+    <div id="found" hidden>
+      <h2>Found in the bucket</h2>
+      <p class="hint">Untick a folder that shouldn’t be in the app. You can change the names.</p>
+      <div id="found-list"></div>
+      <div class="actions">
+        <button type="button" class="primary" id="add-albums">Add to the app</button>
+        <button type="button" id="untick">Untick all</button>
+      </div>
+    </div>
+    <div id="albums"></div>
+  </section>
+
+  <section id="tab-organize" hidden>
+    <p class="hint">Puts every recording in its program’s folder, by year, such as Audio/Yuva Manch/2026. The year is from the broadcast date. A recording without a date goes directly in Audio/Yuva Manch. Videos go in Video, and pictures in Thumbnails. Checking changes nothing: you first see the old and new place of every file.</p>
+    <div class="actions">
+      <button type="button" class="primary" id="check">Check the bucket</button>
+    </div>
+    <p id="organize-message" class="message" role="status" hidden></p>
+    <div id="plan" hidden>
+      <div id="moves">
+        <h2>Files the app uses</h2>
+        <div id="move-list"></div>
+      </div>
+      <div id="strays">
+        <h2>Files that are not in the app</h2>
+        <p class="hint">Choose a program to add a file to the app. Where the Album tag, the folder or the file name names a program, it is already chosen, so please check it. Files of music albums stay here: add those on the Albums tab.</p>
+        <div id="stray-list"></div>
+      </div>
+      <p id="plan-summary" class="message"></p>
+    </div>
+    <div class="actions">
+      <button type="button" class="primary" id="organize" hidden></button>
+      <button type="button" id="stop-organize" hidden>Stop</button>
+    </div>
+    <p class="hint" id="organize-open" hidden>Keep this page open until it finishes. If it is cut off, check the bucket again and go on.</p>
+    <div id="old-copies" hidden>
+      <h2>Old copies</h2>
+      <p class="hint">The app now uses the new files below. Phones that haven’t restarted the app may still use the old ones, so wait about 30 days, or until every test phone has restarted the app and has no download waiting.</p>
+      <details><summary>Show the old files</summary><div id="old-list"></div></details>
+      <div class="actions"><button type="button" id="delete-old"></button></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="episode-dialog" aria-labelledby="episode-heading">
+  <h2 id="episode-heading">Edit recording</h2>
+  <form id="episode-form" novalidate>
+    <p class="hint">This changes the app. The tags inside the file stay as they are.</p>
+    <div class="field"><label>Program<select name="programId"></select></label></div>
+    <div class="field"><label>Title<input name="title" maxlength="200" autocomplete="off"></label></div>
+    <div class="pair">
+      <div class="field"><label>Episode number (optional)<input type="number" name="number" min="1" step="1"></label></div>
+      <div class="field"><label>Guest (optional)<input name="guest" maxlength="200" autocomplete="off"></label></div>
+    </div>
+    <div class="field">
+      <label>RJ name<input name="rj" maxlength="200" autocomplete="off"></label>
+      <p class="hint">Change it only if someone else hosted this one.</p>
+    </div>
+    <div class="pair">
+      <div class="field"><label>Broadcast date<input type="date" name="date"></label></div>
+      <div class="field"><label>Broadcast time (India)<input type="time" name="time"></label></div>
+    </div>
+    <div class="field"><label>Description (optional)<textarea name="description" maxlength="2000"></textarea></label></div>
+    <div class="field">
+      <label>Thumbnail (optional)<input type="file" name="picture" accept="image/*"></label>
+      <p class="hint" id="episode-picture-hint"></p>
+    </div>
+    <div class="field"><label class="check"><input type="checkbox" name="downloadable">Listeners can download this recording</label></div>
+    <p id="episode-message" class="message" role="status" hidden></p>
+    <div class="actions"><button class="primary">Save</button><button type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="program-dialog" aria-labelledby="program-heading">
+  <h2 id="program-heading">Add a program</h2>
+  <form id="program-form" novalidate>
+    <div class="field">
+      <label>Program name<input name="name" maxlength="100" autocomplete="off"></label>
+      <p class="hint">Spell it as in the Album tag of your files, so they match by themselves.</p>
+    </div>
+    <div class="field">
+      <label>Group (optional)<input name="group" maxlength="50" autocomplete="off" list="groups"></label>
+      <p class="hint">The heading it goes under in the app, such as Weekdays.</p>
+      <datalist id="groups"></datalist>
+    </div>
+    <div class="field"><label>RJ name<input name="rj" maxlength="200" autocomplete="off"></label></div>
+    <div class="field"><label>Broadcast time (India)<input type="time" name="broadcastTime"></label></div>
+    <div class="field"><label>Description (optional)<textarea name="description" maxlength="2000"></textarea></label></div>
+    <div class="field">
+      <label>Thumbnail<input type="file" name="picture" accept="image/*"></label>
+      <p class="hint">A square picture looks best. Recordings without their own thumbnail show this one.</p>
+    </div>
+    <p id="program-message" class="message" role="status" hidden></p>
+    <div class="actions"><button class="primary">Save</button><button type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="album-dialog" aria-labelledby="album-heading">
+  <h2 id="album-heading">Edit album</h2>
+  <form id="album-form" novalidate>
+    <div class="field">
+      <label>Album name<input name="name" maxlength="200" autocomplete="off"></label>
+      <p class="hint">This changes the name in the app. The folder in R2 keeps its name.</p>
+    </div>
+    <div class="field"><label>Description (optional)<textarea name="description" maxlength="2000"></textarea></label></div>
+    <div class="field"><label>Thumbnail (optional)<input type="file" name="picture" accept="image/*"></label></div>
+    <p id="album-message" class="message" role="status" hidden></p>
+    <div class="actions"><button class="primary">Save</button><button type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="delete-dialog" aria-labelledby="delete-heading">
+  <h2 id="delete-heading">Delete the old copies?</h2>
+  <p id="delete-text"></p>
+  <p>Do this only when every phone has restarted the app and has no download waiting. This can’t be undone.</p>
+  <p id="delete-message" class="message" role="status" hidden></p>
+  <div class="actions"><button type="button" class="primary" id="delete-confirm">Delete</button><button type="button" data-close>Cancel</button></div>
+</dialog>
+
+<dialog id="remove-dialog" aria-labelledby="remove-heading">
+  <h2 id="remove-heading">Remove from the app?</h2>
+  <p id="remove-text"></p>
+  <p id="remove-message" class="message" role="status" hidden></p>
+  <div class="actions"><button type="button" class="primary" id="remove-confirm">Remove</button><button type="button" data-close>Cancel</button></div>
+</dialog>
+</body>
+</html>
